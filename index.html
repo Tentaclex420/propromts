@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="sk">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Prompt Notebook</title>
+    <link rel="stylesheet" href="index.css">
+
+
+</head>
+
+<body>
+    <!-- ============================================================
+         =====================  HLAVNÁ APP  ==========================
+         ============================================================ -->
+    <div class="app">
+        <div class="topbar">
+            <h1>Your prompts</h1>
+            <input type="text" id="searchBar" placeholder="Search (# for tags, otherwise by title)"
+                class="search-input" />
+        </div>
+
+        <div id="placeholder" class="placeholder" style="display:none;">
+            <h2>Zatiaľ nemáš žiadne prompty</h2>
+            <div class="hint">Stlač <b>Alt + N</b> a pridaj svoj prvý prompt.</div>
+        </div>
+
+        <div class="list" id="list"></div>
+    </div>
+
+    <!-- ============================================================
+         =====================  MODAL #1: EDIT  ======================
+         ============================================================ -->
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-content">
+            <h2 id="modalTitle">Nový / Upraviť prompt</h2>
+
+            <div class="mode-toggle" role="tablist" aria-label="Typ promptu">
+                <button id="modeSimpleBtn" class="mode-btn active" data-mode="simple" aria-selected="true">Simple
+                    Prompt</button>
+                <button id="modeChainBtn" class="mode-btn" data-mode="chain" aria-selected="false">Prompt Chain</button>
+            </div>
+
+            <input id="title" class="input" placeholder="Názov" />
+            <input id="tags" class="input" placeholder="Tagy (oddelené čiarkou)" />
+
+            <!-- SIMPLE -->
+            <div id="simpleFields">
+                <textarea id="body" placeholder="Text promptu"></textarea>
+            </div>
+
+            <!-- CHAIN = CHECKLIST -->
+            <div id="chainFields" style="display:none;">
+                <!-- composer (vždy navrchu) -->
+                <div id="checkComposer" class="check-item compose">
+                    <input type="text" id="checkComposerInput" class="check-text"
+                        placeholder="Napíš položku a stlač Enter…" />
+                    <div class="check-actions">
+                        <button id="checkComposerAdd" class="icon-btn-mini" title="Pridať">
+                            <svg class="icon-mini" viewBox="0 0 24 24">
+                                <path d="M11 11V5h2v6h6v2h-6v6h-2v-6H5v-2h6z" />
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- skutočné položky checklistu -->
+                <div id="checklist" class="checklist"></div>
+
+                <button id="addChecklistBtn" class="btn">+ Pridať položku</button>
+            </div>
+
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px;">
+                <button id="cancelBtn" class="btn">Zrušiť</button>
+                <button id="saveBtn" class="btn">Uložiť</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============================================================
+         =====================  MODAL #2: VIEW  ======================
+         ============================================================ -->
+    <div id="modal2" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal2Title">
+        <div class="modal-content">
+            <h2 id="modal2Title">Detail promptu</h2>
+            <div style="display:grid;gap:8px;">
+                <div>
+                    <div style="opacity:.7;font-size:12px;">Názov</div>
+                    <div id="viewTitle" style="font-weight:600;"></div>
+                </div>
+                <div>
+                    <div style="opacity:.7;font-size:12px;">Tagy</div>
+                    <div id="viewTags"></div>
+                </div>
+                <!-- SIMPLE VIEW -->
+                <div id="viewSimple">
+                    <div style="opacity:.7;font-size:12px;">Text</div>
+                    <pre id="viewBody" style="white-space:pre-wrap;margin:0;"></pre>
+                </div>
+
+                <!-- CHAIN VIEW -->
+                <div id="viewChain" style="display:none;">
+                    <div class="chain-meta">
+                        <span class="badge badge-chain">Prompt Chain</span>
+                        <span id="viewChainMeta"></span>
+                    </div>
+                    <!-- progress bar -->
+                    <div class="view-progress">
+                        <div class="view-progress-track">
+                            <div id="viewProgressFill" class="view-progress-fill"></div>
+                        </div>
+                        <div id="viewProgressLabel" class="view-progress-label">0%</div>
+                    </div>
+                    <ul id="viewChecklist" class="view-checklist"></ul>
+                </div>
+            </div>
+            <div style="display:flex;gap:8px;justify-content:flex-end;margin-top:12px;">
+                <button id="closeViewBtn" class="btn">Zavrieť</button>
+            </div>
+        </div>
+    </div>
+    <script src="index.js"></script>
+</body>
+
+</html>
